@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How the Web Works: From URL to Web Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s;
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+        }
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            z-index: 10;
+        }
+        .slide-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+            padding: 2rem;
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .nav-button {
+            position: fixed;
+            bottom: 2rem;
+            z-index: 20;
+            background-color: rgba(0, 0, 0, 0.4);
+            color: white;
+            border-radius: 9999px;
+            width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .nav-button:hover {
+            background-color: rgba(0, 0, 0, 0.6);
+            transform: scale(1.1);
+        }
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background-color: #3b82f6;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 20;
+        }
+        .icon-grid > div {
+            transition: transform 0.3s;
+        }
+        .icon-grid > div:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <!-- Background Gradient -->
+    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-gray-900 via-slate-800 to-blue-900 opacity-80"></div>
+    <div class="absolute top-[-20%] left-[-20%] w-96 h-96 bg-blue-500 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob"></div>
+    <div class="absolute bottom-[-20%] right-[-20%] w-96 h-96 bg-indigo-500 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+    <!-- Slides Container -->
+    <div id="slides-container">
+        <!-- Slide 1: Title -->
+        <div id="slide-1" class="slide active">
+            <div class="slide-content">
+                <div class="glassmorphism p-8 md:p-16 rounded-3xl shadow-2xl">
+                    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-400">How the Web Works</h1>
+                    <p class="mt-4 text-xl md:text-2xl text-gray-300">From URL to Web Page</p>
+                </div>
+                <p class="mt-8 text-gray-400 animate-pulse">Use arrow keys or buttons to navigate</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: URL -->
+        <div id="slide-2" class="slide">
+            <div class="slide-content">
+                <div class="glassmorphism p-8 md:p-12 rounded-3xl shadow-xl w-11/12 md:w-3/4 max-w-4xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-300 mb-6">1. The Journey Begins</h2>
+                    <p class="text-lg md:text-xl text-gray-200 mb-8">It all starts when you type a web address into your browser.</p>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 flex items-center space-x-3 w-full">
+                        <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <p class="text-gray-300 text-lg">https://example.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: DNS -->
+        <div id="slide-3" class="slide">
+            <div class="slide-content">
+                 <div class="glassmorphism p-8 md:p-12 rounded-3xl shadow-xl w-11/12 md:w-3/4 max-w-4xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-300 mb-6">2. Finding the Address (DNS)</h2>
+                    <p class="text-lg md:text-xl text-gray-200 mb-8">The browser needs the server's IP address. It asks a <strong class="text-blue-400">Domain Name System (DNS)</strong> server.</p>
+                    <div class="flex flex-col md:flex-row items-center justify-around w-full space-y-8 md:space-y-0 md:space-x-8">
+                        <div class="text-center">
+                            <svg class="w-20 h-20 mx-auto text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 009-9m-9 9a9 9 0 00-9-9"></path></svg>
+                            <p class="mt-2 font-bold">example.com</p>
+                            <p class="text-sm text-gray-400">Domain Name</p>
+                        </div>
+                        <svg class="w-12 h-12 text-blue-400 transform rotate-90 md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        <div class="text-center">
+                            <svg class="w-20 h-20 mx-auto text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            <p class="mt-2 font-bold">DNS Server</p>
+                            <p class="text-sm text-gray-400">The Internet's Phonebook</p>
+                        </div>
+                        <svg class="w-12 h-12 text-blue-400 transform rotate-90 md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        <div class="text-center">
+                            <svg class="w-20 h-20 mx-auto text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M12 6V3m0 18v-3"></path></svg>
+                            <p class="mt-2 font-bold">93.184.216.34</p>
+                            <p class="text-sm text-gray-400">IP Address</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Request -->
+        <div id="slide-4" class="slide">
+            <div class="slide-content">
+                <div class="glassmorphism p-8 md:p-12 rounded-3xl shadow-xl w-11/12 md:w-3/4 max-w-4xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-300 mb-6">3. Making the Call</h2>
+                    <p class="text-lg md:text-xl text-gray-200 mb-8">The browser sends an <strong class="text-blue-400">HTTP/HTTPS request</strong> to the server's IP address through the internet.</p>
+                    <div class="flex items-center justify-around w-full">
+                        <div class="text-center">
+                            <svg class="w-24 h-24 mx-auto text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <p class="mt-2 font-bold">Your Browser</p>
+                        </div>
+                        <div class="text-center text-blue-400 font-mono p-4">
+                            GET / HTTP/1.1<br>Host: example.com
+                            <div class="w-full h-1 bg-blue-400 rounded-full my-2 animate-pulse"></div>
+                        </div>
+                        <div class="text-center">
+                           <svg class="w-24 h-24 mx-auto text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                            <p class="mt-2 font-bold">Web Server</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Backend -->
+        <div id="slide-5" class="slide">
+            <div class="slide-content">
+                <div class="glassmorphism p-8 md:p-12 rounded-3xl shadow-xl w-11/12 md:w-3/4 max-w-4xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-300 mb-6">4. Server at Work: The Backend</h2>
+                    <p class="text-lg md:text-xl text-gray-200 mb-8">The web server's <strong class="text-blue-400">backend</strong> processes the request. It runs logic and may fetch data from a database.</p>
+                    <div class="flex items-center justify-center space-x-6 icon-grid">
+                        <div class="text-center p-4 bg-gray-800/50 rounded-xl">
+                            <img src="https://placehold.co/80x80/374151/e5e7eb?text=Node.js" class="rounded-full mx-auto" onerror="this.onerror=null;this.src='https://placehold.co/80x80/374151/e5e7eb?text=Img';">
+                            <p class="mt-2 font-semibold">Node.js</p>
+                        </div>
+                        <div class="text-center p-4 bg-gray-800/50 rounded-xl">
+                            <img src="https://placehold.co/80x80/374151/e5e7eb?text=Python" class="rounded-full mx-auto" onerror="this.onerror=null;this.src='https://placehold.co/80x80/374151/e5e7eb?text=Img';">
+                            <p class="mt-2 font-semibold">Python</p>
+                        </div>
+                        <div class="text-center p-4 bg-gray-800/50 rounded-xl">
+                           <img src="https://placehold.co/80x80/374151/e5e7eb?text=PHP" class="rounded-full mx-auto" onerror="this.onerror=null;this.src='https://placehold.co/80x80/374151/e5e7eb?text=Img';">
+                            <p class="mt-2 font-semibold">PHP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Database -->
+        <div id="slide-6" class="slide">
+            <div class="slide-content">
+                <div class="glassmorphism p-8 md:p-12 rounded-3xl shadow-xl w-11/12 md:w-3/4 max-w-4xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-300 mb-6">5. The Data Vault: Database</h2>
+                    <p class="text-lg md:text-xl text-gray-200 mb-8">The backend connects to a <strong class="text-blue-400">database</strong> to read or write data like user info, products, or posts.</p>
+                    <div class="flex items-center justify-center space-x-4 icon-grid">
+                        <div class="text-center p-4 bg-gray-800/50 rounded-xl">
+                            <svg class="w-16 h-16 mx-auto text-green-400" fill="currentColor" viewBox="0 0 20 20"><path d="M7.5,2.5A5.5,5.5,0,0,0,2,8V19c0,1.4,1.3,2.5,3,2.5H15c1.7,0,3-1.1,3-2.5V8A5.5,5.5,0,0,0,12.5,2.5h-5Z M7.5,4h5A3.5,3.5,0,0,1,16,7.5V8H4V7.5A3.5,3.5,0,0,1,7.5,4Z M4,10H16v2H4V10Z M4,14H16v2H4V14Z M4,18H16v1c0,.3-.7,1.5-1,1.5H5c-.3,0-1-1.2-1-1.5V18Z"></path></svg>
+                            <p class="mt-2 font-semibold">MongoDB</p>
+                        </div>
+                        <div class="text-center p-4 bg-gray-800/50 rounded-xl">
+                            <svg class="w-16 h-16 mx-auto text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10,2c-4.4,0-8,1.8-8,4v2c0,2.2,3.6,4,8,4s8-1.8,8-4V6C18,3.8,14.4,2,10,2z M10,4c3.3,0,6,1.3,6,2s-2.7,2-6,2s-6-1.3-6-2S6.7,4,10,4z M2,10v2c0,2.2,3.6,4,8,4s8-1.8,8-4v-2c-1,1.1-3.2,2-6,2h-4C5.2,12,3,11.1,2,10z M2,14v2c0,2.2,3.6,4,8,4s8-1.8,8-4v-2c-1,1.1-3.2,2-6,2h-4C5.2,16,3,15.1,2,14z"></path></svg>
+                            <p class="mt-2 font-semibold">PostgreSQL</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Response -->
+        <div id="slide-7" class="slide">
+            <div class="slide-content">
+                <div class="glassmorphism p-8 md:p-12 rounded-3xl shadow-xl w-11/12 md:w-3/4 max-w-4xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-300 mb-6">6. The Reply</h2>
+                    <p class="text-lg md:text-xl text-gray-200 mb-8">The server sends a <strong class="text-blue-400">response</strong> back to the browser, usually containing the building blocks of the website.</p>
+                    <div class="flex items-center justify-around w-full">
+                        <div class="text-center">
+                            <svg class="w-24 h-24 mx-auto text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                            <p class="mt-2 font-bold">Web Server</p>
+                        </div>
+                        <div class="text-center text-blue-400 font-mono p-4">
+                            HTTP/1.1 200 OK<br>Content-Type: text/html
+                            <div class="flex space-x-4 mt-4 justify-center">
+                                <span class="bg-orange-500 text-white font-bold text-xs px-2 py-1 rounded">HTML</span>
+                                <span class="bg-blue-500 text-white font-bold text-xs px-2 py-1 rounded">CSS</span>
+                                <span class="bg-yellow-500 text-white font-bold text-xs px-2 py-1 rounded">JS</span>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <svg class="w-24 h-24 mx-auto text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <p class="mt-2 font-bold">Your Browser</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Frontend -->
+        <div id="slide-8" class="slide">
+            <div class="slide-content">
+                <div class="glassmorphism p-8 md:p-12 rounded-3xl shadow-xl w-11/12 md:w-3/4 max-w-4xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-300 mb-6">7. Building the Page: The Frontend</h2>
+                    <p class="text-lg md:text-xl text-gray-200 mb-8">The browser receives the files and <strong class="text-blue-400">renders</strong> the page. This is the <strong class="text-blue-400">front end</strong>—the part you see and interact with.</p>
+                    <div class="flex flex-col md:flex-row items-center justify-center w-full space-y-4 md:space-y-0 md:space-x-4">
+                        <div class="flex space-x-4">
+                            <div class="text-center">
+                                <svg class="w-16 h-16 mx-auto text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                <p class="mt-2 font-semibold">HTML</p>
+                            </div>
+                             <div class="text-center">
+                                <svg class="w-16 h-16 mx-auto text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+                                <p class="mt-2 font-semibold">CSS</p>
+                            </div>
+                             <div class="text-center">
+                                <svg class="w-16 h-16 mx-auto text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H5v-2H3v-2H1v-4a1 1 0 011-1h2l1.6-4.8A6 6 0 0115 7z"></path></svg>
+                                <p class="mt-2 font-semibold">JavaScript</p>
+                            </div>
+                        </div>
+                        <svg class="w-12 h-12 text-blue-400 transform rotate-90 md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        <div class="w-48 h-32 bg-white rounded-lg shadow-lg flex items-center justify-center text-gray-800 font-bold">
+                            Rendered Page
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Summary -->
+        <div id="slide-9" class="slide">
+            <div class="slide-content">
+                <div class="glassmorphism p-8 md:p-12 rounded-3xl shadow-xl w-11/12 max-w-5xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-300 mb-8">Quick Summary</h2>
+                    <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-2 text-sm md:text-base">
+                        <div class="p-3 bg-gray-800/50 rounded-lg text-center">User types URL</div>
+                        <div class="text-blue-400 font-bold mx-2">&rarr;</div>
+                        <div class="p-3 bg-gray-800/50 rounded-lg text-center">DNS finds IP</div>
+                        <div class="text-blue-400 font-bold mx-2">&rarr;</div>
+                        <div class="p-3 bg-gray-800/50 rounded-lg text-center">Request sent</div>
+                        <div class="text-blue-400 font-bold mx-2">&rarr;</div>
+                        <div class="p-3 bg-gray-800/50 rounded-lg text-center">Server Processes</div>
+                        <div class="text-blue-400 font-bold mx-2">&rarr;</div>
+                        <div class="p-3 bg-gray-800/50 rounded-lg text-center">Sends Response</div>
+                        <div class="text-blue-400 font-bold mx-2">&rarr;</div>
+                        <div class="p-3 bg-gray-800/50 rounded-lg text-center">Browser Renders</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Table -->
+        <div id="slide-10" class="slide">
+            <div class="slide-content">
+                <div class="glassmorphism p-8 md:p-12 rounded-3xl shadow-xl w-11/12 max-w-4xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-300 mb-6">Where Everything Lives</h2>
+                    <div class="overflow-x-auto w-full">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-gray-600">
+                                    <th class="p-3 text-lg font-semibold">Part</th>
+                                    <th class="p-3 text-lg font-semibold">Location</th>
+                                    <th class="p-3 text-lg font-semibold">Role</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-300">
+                                <tr class="border-b border-gray-700">
+                                    <td class="p-3 font-bold text-blue-400">Front End</td>
+                                    <td class="p-3">Browser (Client)</td>
+                                    <td class="p-3">Displays UI, user interaction</td>
+                                </tr>
+                                <tr class="border-b border-gray-700">
+                                    <td class="p-3 font-bold text-blue-400">Back End</td>
+                                    <td class="p-3">Web Server</td>
+                                    <td class="p-3">Handles logic and data</td>
+                                </tr>
+                                <tr class="border-b border-gray-700">
+                                    <td class="p-3 font-bold text-blue-400">Database</td>
+                                    <td class="p-3">Server</td>
+                                    <td class="p-3">Stores persistent data</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-blue-400">DNS</td>
+                                    <td class="p-3">Global DNS System</td>
+                                    <td class="p-3">Converts domain to IP</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 11: Thank You & Doubts -->
+        <div id="slide-11" class="slide">
+            <div class="slide-content">
+                <div class="glassmorphism p-8 md:p-16 rounded-3xl shadow-2xl">
+                    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-400">Thank You!</h1>
+                    <p class="mt-6 text-xl md:text-3xl text-gray-300">Any Questions?</p>
+                    <svg class="w-24 h-24 mx-auto text-blue-300 mt-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.546-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <button id="prev-btn" class="nav-button left-4 md:left-8">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+    </button>
+    <button id="next-btn" class="nav-button right-4 md:right-8">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+    </button>
+
+    <!-- Progress Bar -->
+    <div id="progress-bar" class="progress-bar"></div>
+
+    <script>
+        // --- DOM Elements ---
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        
+        // --- State ---
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        // --- Functions ---
+        
+        /**
+         * Updates the view to show the correct slide and update UI elements.
+         * @param {number} slideIndex - The index of the slide to show.
+         */
+        function updateView(slideIndex) {
+            // Deactivate all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Activate the target slide
+            const activeSlide = document.getElementById(`slide-${slideIndex + 1}`);
+            if (activeSlide) {
+                activeSlide.classList.add('active');
+            }
+            
+            // Update progress bar
+            const progressPercentage = ((slideIndex) / (totalSlides - 1)) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+            
+            // Update button visibility
+            prevBtn.style.display = slideIndex === 0 ? 'none' : 'flex';
+            nextBtn.style.display = slideIndex === totalSlides - 1 ? 'none' : 'flex';
+        }
+
+        /**
+         * Navigates to the next slide.
+         */
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateView(currentSlide);
+            }
+        }
+
+        /**
+         * Navigates to the previous slide.
+         */
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateView(currentSlide);
+            }
+        }
+
+        /**
+         * Handles keyboard navigation.
+         * @param {KeyboardEvent} e - The keyboard event object.
+         */
+        function handleKeydown(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        }
+
+        // --- Event Listeners ---
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        document.addEventListener('keydown', handleKeydown);
+
+        // --- Initial Setup ---
+        // Initialize the first slide view on load.
+        updateView(currentSlide);
+    </script>
+
+</body>
+</html>
